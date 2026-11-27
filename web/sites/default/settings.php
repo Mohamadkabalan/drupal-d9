@@ -307,7 +307,11 @@ $settings['install_profile'] = 'standard';
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = '__REMOVED_DRUPAL_HASH_SALT__';
+// Read from the environment (.env locally, see .env.example). On Platform.sh the
+// project entropy is used instead (settings.platformsh.php).
+if (getenv('DRUPAL_HASH_SALT')) {
+  $settings['hash_salt'] = getenv('DRUPAL_HASH_SALT');
+}
 
 /**
  * Deployment identifier.

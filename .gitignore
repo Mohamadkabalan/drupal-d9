@@ -1,0 +1,7 @@
+# Local configuration and secrets
+.env
+
+# Database dumps at the project root
+/*.sql
+/*.sql.gz
+/*.sql.zip
